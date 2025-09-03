@@ -1,0 +1,26 @@
+version: '3.8'
+
+services:
+  packages-app:
+    build: .
+    container_name: smartsheet-packages
+    restart: unless-stopped
+    ports:
+      - "8457:5000"  # Map to port 5001 to avoid conflicts
+    environment:
+      - SMARTSHEET_ACCESS_TOKEN=${SMARTSHEET_ACCESS_TOKEN}
+      - SHEET_ID=${SHEET_ID}
+      - SECRET_KEY=${SECRET_KEY}
+    volumes:
+      - ./backups:/app/backups  # Persist backups on host
+    networks:
+      - packages-network
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+networks:
+  packages-network:
+    driver: bridge
